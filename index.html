@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H-1B Not Selected? Your Next Steps Guide | OpenSphere</title>
+    <meta name="description" content="Didn't get selected in the H-1B lottery? Get your personalized backup plan with visa alternatives based on your profile.">
+    <meta property="og:title" content="H-1B Not Selected? Your Next Steps Guide">
+    <meta property="og:description" content="Get your personalized backup plan with visa alternatives based on your profile.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 50px 20px 40px;
+        }
+
+        .urgency-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Form container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+        }
+
+        .step-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .step-dot.active {
+            background: #3b82f6;
+            transform: scale(1.2);
+        }
+
+        .step-dot.completed {
+            background: #22c55e;
+        }
+
+        /* Question styling */
+        .question {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .question-subtitle {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option.selected {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .option-icon {
+            font-size: 1.5rem;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .option-title {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .option-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Email capture */
+        .email-section {
+            display: none;
+        }
+
+        .email-section.active {
+            display: block;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .email-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .email-input::placeholder {
+            color: #64748b;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #64748b;
+            margin-top: 12px;
+        }
+
+        .btn-back:hover {
+            color: #94a3b8;
+        }
+
+        /* Results */
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .results-subtitle {
+            color: #64748b;
+        }
+
+        .visa-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .visa-card.recommended {
+            border-color: #22c55e;
+            background: rgba(34, 197, 94, 0.05);
+        }
+
+        .visa-badge {
+            display: inline-block;
+            background: #22c55e;
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .visa-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .visa-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .visa-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(34, 197, 94, 0.1));
+            border-radius: 16px;
+        }
+
+        .cta-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .cta-subtitle {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #475569;
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        /* Privacy note */
+        .privacy-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #475569;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="urgency-badge">🎯 H-1B Lottery Results: March 31</div>
+            <h1>H-1B Not Selected?<br>Get Your Plan B</h1>
+            <p class="subtitle">Answer 4 quick questions to get personalized visa alternatives based on your profile.</p>
+        </header>
+
+        <div class="form-container" id="form-container">
+            <div class="progress-steps">
+                <div class="step-dot active" id="dot-1"></div>
+                <div class="step-dot" id="dot-2"></div>
+                <div class="step-dot" id="dot-3"></div>
+                <div class="step-dot" id="dot-4"></div>
+            </div>
+
+            <!-- Question 1: Education -->
+            <div class="question active" id="q1">
+                <h2 class="question-title">What's your highest education level?</h2>
+                <p class="question-subtitle">This affects which visa categories you qualify for</p>
+                <div class="options">
+                    <div class="option" data-value="phd" onclick="selectOption(this, 1)">
+                        <span class="option-icon">🎓</span>
+                        <div class="option-text">
+                            <div class="option-title">PhD or Doctoral Degree</div>
+                            <div class="option-desc">Opens EB-1A, EB-2 NIW pathways</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="masters-us" onclick="selectOption(this, 1)">
+                        <span class="option-icon">📚</span>
+                        <div class="option-text">
+                            <div class="option-title">Master's from US University</div>
+                            <div class="option-desc">Qualifies for advanced degree cap</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="masters-intl" onclick="selectOption(this, 1)">
+                        <span class="option-icon">🌍</span>
+                        <div class="option-text">
+                            <div class="option-title">Master's from Outside US</div>
+                            <div class="option-desc">Foreign degree evaluation required</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="bachelors" onclick="selectOption(this, 1)">
+                        <span class="option-icon">📖</span>
+                        <div class="option-text">
+                            <div class="option-title">Bachelor's Degree</div>
+                            <div class="option-desc">Standard H-1B eligible</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2: Experience -->
+            <div class="question" id="q2">
+                <h2 class="question-title">Years of work experience in your field?</h2>
+                <p class="question-subtitle">Experience can qualify as equivalent to education</p>
+                <div class="options">
+                    <div class="option" data-value="10plus" onclick="selectOption(this, 2)">
+                        <span class="option-icon">⭐</span>
+                        <div class="option-text">
+                            <div class="option-title">10+ years</div>
+                            <div class="option-desc">Strong EB-1A potential</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="5-10" onclick="selectOption(this, 2)">
+                        <span class="option-icon">💼</span>
+                        <div class="option-text">
+                            <div class="option-title">5-10 years</div>
+                            <div class="option-desc">O-1A, EB-2 NIW eligible</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="2-5" onclick="selectOption(this, 2)">
+                        <span class="option-icon">📈</span>
+                        <div class="option-text">
+                            <div class="option-title">2-5 years</div>
+                            <div class="option-desc">Building towards extraordinary</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="0-2" onclick="selectOption(this, 2)">
+                        <span class="option-icon">🌱</span>
+                        <div class="option-text">
+                            <div class="option-title">0-2 years</div>
+                            <div class="option-desc">OPT extension, cap-exempt options</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="goBack(1)">← Back</button>
+            </div>
+
+            <!-- Question 3: Achievements -->
+            <div class="question" id="q3">
+                <h2 class="question-title">Which achievements apply to you?</h2>
+                <p class="question-subtitle">Select all that apply (helps identify O-1A/EB-1A fit)</p>
+                <div class="options">
+                    <div class="option" data-value="publications" onclick="toggleMulti(this)">
+                        <span class="option-icon">📝</span>
+                        <div class="option-text">
+                            <div class="option-title">Published Research/Patents</div>
+                            <div class="option-desc">Academic papers, patents filed</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="awards" onclick="toggleMulti(this)">
+                        <span class="option-icon">🏆</span>
+                        <div class="option-text">
+                            <div class="option-title">Awards or Recognition</div>
+                            <div class="option-desc">Industry awards, competitive prizes</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="media" onclick="toggleMulti(this)">
+                        <span class="option-icon">📰</span>
+                        <div class="option-text">
+                            <div class="option-title">Media Coverage</div>
+                            <div class="option-desc">Featured in publications, interviews</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="leadership" onclick="toggleMulti(this)">
+                        <span class="option-icon">👔</span>
+                        <div class="option-text">
+                            <div class="option-title">Leadership Role</div>
+                            <div class="option-desc">Manager, Director, Founder, VP+</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="highsalary" onclick="toggleMulti(this)">
+                        <span class="option-icon">💰</span>
+                        <div class="option-text">
+                            <div class="option-title">High Salary (top 10%)</div>
+                            <div class="option-desc">Significantly above industry average</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="none" onclick="toggleMulti(this)">
+                        <span class="option-icon">🤷</span>
+                        <div class="option-text">
+                            <div class="option-title">None of the above</div>
+                            <div class="option-desc">Still building credentials</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="nextQuestion(3)" style="margin-top: 20px;">Continue →</button>
+                <button class="btn btn-back" onclick="goBack(2)">← Back</button>
+            </div>
+
+            <!-- Question 4: Nationality -->
+            <div class="question" id="q4">
+                <h2 class="question-title">What's your nationality?</h2>
+                <p class="question-subtitle">Some visas are country-specific</p>
+                <div class="options">
+                    <div class="option" data-value="india" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🇮🇳</span>
+                        <div class="option-text">
+                            <div class="option-title">India</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="china" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🇨🇳</span>
+                        <div class="option-text">
+                            <div class="option-title">China</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="canada" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🇨🇦</span>
+                        <div class="option-text">
+                            <div class="option-title">Canada</div>
+                            <div class="option-desc">TN visa eligible</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="mexico" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🇲🇽</span>
+                        <div class="option-text">
+                            <div class="option-title">Mexico</div>
+                            <div class="option-desc">TN visa eligible</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="australia" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🇦🇺</span>
+                        <div class="option-text">
+                            <div class="option-title">Australia</div>
+                            <div class="option-desc">E-3 visa eligible</div>
+                        </div>
+                    </div>
+                    <div class="option" data-value="other" onclick="selectOption(this, 4)">
+                        <span class="option-icon">🌍</span>
+                        <div class="option-text">
+                            <div class="option-title">Other Country</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-back" onclick="goBack(3)">← Back</button>
+            </div>
+
+            <!-- Email capture -->
+            <div class="email-section" id="email-section">
+                <h2 class="question-title">Almost there! Where should we send your plan?</h2>
+                <p class="question-subtitle">We'll email your personalized visa alternatives</p>
+                <input type="email" class="email-input" id="email" placeholder="your@email.com" onkeyup="validateEmail()">
+                <button class="btn btn-primary" id="get-results-btn" onclick="showResults()" disabled>Get My Plan B →</button>
+                <p class="privacy-note">🔒 No spam. Your data stays private.</p>
+                <button class="btn btn-back" onclick="goBack(4)">← Back</button>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <div class="results-header">
+                <h2 class="results-title">Your Personalized Visa Alternatives</h2>
+                <p class="results-subtitle">Based on your profile, here are your best options:</p>
+            </div>
+
+            <div id="visa-recommendations">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="cta-section">
+                <h3 class="cta-title">Ready to explore your options?</h3>
+                <p class="cta-subtitle">Get a free evaluation from our immigration experts</p>
+                <a href="https://opensphere.ai?utm_source=h1b-guide&utm_medium=lead-magnet" class="cta-btn" target="_blank">Get Free Evaluation →</a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Built by <a href="https://opensphere.ai" target="_blank">OpenSphere</a> • Not legal advice</p>
+        </footer>
+    </div>
+
+    <script>
+        let answers = {};
+        let currentStep = 1;
+
+        function selectOption(element, step) {
+            // Deselect others in this question
+            element.parentElement.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            const value = element.dataset.value;
+            answers[`q${step}`] = value;
+            
+            // Auto-advance after selection (except for multi-select)
+            setTimeout(() => nextQuestion(step), 300);
+        }
+
+        function toggleMulti(element) {
+            element.classList.toggle('selected');
+            
+            // Handle "none" option
+            if (element.dataset.value === 'none') {
+                element.parentElement.querySelectorAll('.option').forEach(opt => {
+                    if (opt !== element) opt.classList.remove('selected');
+                });
+            } else {
+                element.parentElement.querySelector('[data-value="none"]')?.classList.remove('selected');
+            }
+            
+            // Collect selected values
+            const selected = [...element.parentElement.querySelectorAll('.option.selected')].map(o => o.dataset.value);
+            answers.q3 = selected;
+        }
+
+        function nextQuestion(currentQ) {
+            if (currentQ === 3 && (!answers.q3 || answers.q3.length === 0)) {
+                return; // Require at least one selection
+            }
+            
+            document.getElementById(`q${currentQ}`).classList.remove('active');
+            document.getElementById(`dot-${currentQ}`).classList.remove('active');
+            document.getElementById(`dot-${currentQ}`).classList.add('completed');
+            
+            if (currentQ < 4) {
+                document.getElementById(`q${currentQ + 1}`).classList.add('active');
+                document.getElementById(`dot-${currentQ + 1}`).classList.add('active');
+                currentStep = currentQ + 1;
+            } else {
+                // Show email section
+                document.getElementById('email-section').classList.add('active');
+            }
+        }
+
+        function goBack(toStep) {
+            // Hide current
+            if (toStep === 4) {
+                document.getElementById('email-section').classList.remove('active');
+            } else {
+                document.getElementById(`q${toStep + 1}`).classList.remove('active');
+                document.getElementById(`dot-${toStep + 1}`).classList.remove('active');
+            }
+            
+            // Show previous
+            document.getElementById(`q${toStep}`).classList.add('active');
+            document.getElementById(`dot-${toStep}`).classList.remove('completed');
+            document.getElementById(`dot-${toStep}`).classList.add('active');
+            currentStep = toStep;
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            document.getElementById('get-results-btn').disabled = !isValid;
+        }
+
+        function showResults() {
+            const email = document.getElementById('email').value;
+            
+            // In production, this would send to backend
+            console.log('Lead captured:', { email, answers });
+            
+            // Hide form, show results
+            document.getElementById('form-container').style.display = 'none';
+            document.getElementById('results').classList.add('active');
+            
+            // Generate recommendations
+            generateRecommendations();
+        }
+
+        function generateRecommendations() {
+            const recommendations = [];
+            const { q1: education, q2: experience, q3: achievements, q4: nationality } = answers;
+            
+            // O-1A logic
+            const achievementCount = achievements.filter(a => a !== 'none').length;
+            if (achievementCount >= 3 || (experience === '10plus' && achievementCount >= 2)) {
+                recommendations.push({
+                    name: 'O-1A Extraordinary Ability',
+                    description: 'For individuals with extraordinary ability in sciences, business, education, or athletics. No lottery, no cap.',
+                    recommended: true,
+                    timeline: '3-6 months',
+                    successRate: '85%+',
+                    cost: '$8k-15k'
+                });
+            }
+            
+            // EB-1A logic
+            if (education === 'phd' || (experience === '10plus' && achievementCount >= 2)) {
+                recommendations.push({
+                    name: 'EB-1A Extraordinary Ability (Green Card)',
+                    description: 'Self-petition green card for those with extraordinary ability. No employer sponsorship needed.',
+                    recommended: achievementCount >= 3,
+                    timeline: '6-12 months',
+                    successRate: '70%+',
+                    cost: '$10k-25k'
+                });
+            }
+            
+            // EB-2 NIW logic
+            if (education === 'phd' || education === 'masters-us' || education === 'masters-intl' || experience === '10plus' || experience === '5-10') {
+                recommendations.push({
+                    name: 'EB-2 National Interest Waiver',
+                    description: 'Self-petition green card if your work benefits the US national interest. No employer needed.',
+                    recommended: education === 'phd',
+                    timeline: '6-18 months',
+                    successRate: '75%+',
+                    cost: '$8k-15k'
+                });
+            }
+            
+            // TN visa logic
+            if (nationality === 'canada' || nationality === 'mexico') {
+                recommendations.unshift({
+                    name: 'TN Visa',
+                    description: 'NAFTA/USMCA professional visa for Canadian and Mexican citizens. No lottery, renewable.',
+                    recommended: true,
+                    timeline: '1-2 weeks',
+                    successRate: '95%+',
+                    cost: '$160 fee'
+                });
+            }
+            
+            // E-3 logic
+            if (nationality === 'australia') {
+                recommendations.unshift({
+                    name: 'E-3 Visa',
+                    description: 'Specialty occupation visa exclusively for Australians. 10,500 annual cap rarely filled.',
+                    recommended: true,
+                    timeline: '2-4 weeks',
+                    successRate: '95%+',
+                    cost: '$205 fee'
+                });
+            }
+            
+            // Cap-exempt H-1B
+            recommendations.push({
+                name: 'Cap-Exempt H-1B',
+                description: 'H-1B through universities, research institutions, or nonprofits. No lottery required.',
+                recommended: false,
+                timeline: '2-4 months',
+                successRate: '90%+',
+                cost: '$3k-5k'
+            });
+            
+            // L-1 if leadership
+            if (achievements.includes('leadership')) {
+                recommendations.push({
+                    name: 'L-1A Intracompany Transfer',
+                    description: 'For managers/executives transferring from a foreign office. Requires 1 year abroad.',
+                    recommended: false,
+                    timeline: '2-6 months',
+                    successRate: '80%+',
+                    cost: '$5k-10k'
+                });
+            }
+            
+            // Render recommendations
+            const container = document.getElementById('visa-recommendations');
+            container.innerHTML = recommendations.map(visa => `
+                <div class="visa-card ${visa.recommended ? 'recommended' : ''}">
+                    ${visa.recommended ? '<span class="visa-badge">Best Match</span>' : ''}
+                    <h3 class="visa-name">${visa.name}</h3>
+                    <p class="visa-description">${visa.description}</p>
+                    <div class="visa-stats">
+                        <div class="stat">
+                            <div class="stat-value">${visa.timeline}</div>
+                            <div class="stat-label">Timeline</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${visa.successRate}</div>
+                            <div class="stat-label">Success Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${visa.cost}</div>
+                            <div class="stat-label">Est. Cost</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
